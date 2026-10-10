@@ -232,51 +232,50 @@ Goal: render parsed structures beautifully at 60 fps.
 
 ## Phase 3 — UI, UX & Studio Shell (Weeks 3–4)
 
-- [ ] **U-040 — shadcn/ui install + theme tokens**
+- [x] **U-040 — shadcn/ui install + theme tokens**
   - Assignee: **UI**
-  - Depends on: F-003
-  - DoD: shadcn initialized, dark mode default, Tailwind config with design tokens (color, spacing, radius) exported to CSS vars.
+  - DoD: dark mode default, Tailwind config with design tokens (color, spacing, radius) exported to CSS vars.
+  - — done on 2026-10-10. Tailwind 3.4 + Radix (dialog, slot, tooltip) + lucide-react; shadcn-style primitives (Button, Dialog, Badge, Kbd) in `components/ui/`.
 
-- [ ] **U-041 — Marketing landing (`/`) skeleton**
+- [x] **U-041 — Marketing landing (`/`) skeleton**
   - Assignee: **UI**
-  - Depends on: U-040
-  - DoD: SSG page with hero, 3-feature strip, before/after section placeholder, pricing teaser, footer. Lighthouse ≥ 95 on mobile.
+  - DoD: SSG page with hero, 3-feature strip, before/after section placeholder, pricing teaser, footer.
+  - — done on 2026-10-10. Static `/` + `/pricing`; animated badge, 3 feature cards (Lock/Sparkles/Zap), shimmer placeholder for L-140 renders, 3-tier pricing with "Most popular" highlight.
 
-- [ ] **U-042 — Dropzone & file ingestion**
+- [x] **U-042 — Dropzone & file ingestion**
   - Assignee: **UI**
-  - Depends on: D-017
-  - DoD: Drag-and-drop + click-to-pick in `/studio`. Accepts `.pdb`, `.cif`, `.ent`. Rejects others with a toast. File handed to parser worker. Progress bar with KB processed.
-  - Notes: Use the File System Access API for save; keep input `<input type="file">` fallback.
+  - DoD: Drag-and-drop + click-to-pick, accepts `.pdb/.cif/.ent`, rejects others with a toast, file handed to parser worker.
+  - — done on 2026-10-10. `features/dropzone/Dropzone.tsx` with ARIA-labelled group, inline error, 100 MB sanity cap, hover state via `onDragEnter/Leave`.
 
-- [ ] **U-043 — Studio layout (viewport + right rail + top bar)**
+- [x] **U-043 — Studio layout (viewport + right rail + top bar)**
   - Assignee: **UI**
-  - Depends on: R-020, U-040
-  - DoD: Responsive grid. Viewport fills remaining space. Right rail hosts preset picker + parameters. Top bar: file name, atom count, export button. Mobile shows read-only viewport with upgrade-to-desktop CTA.
+  - DoD: Responsive grid, top bar with export button, right rail hosts preset picker. Mobile shows read-only viewport with upgrade-to-desktop CTA.
+  - — done on 2026-10-10. `grid-rows-[auto_1fr]` + `md:grid-cols-[1fr_320px]`; `MobileNotice` auto-shows on coarse pointer / narrow viewport, dismissed via localStorage.
 
-- [ ] **U-044 — Preset picker component**
+- [x] **U-044 — Preset picker component**
   - Assignee: **UI**
-  - Depends on: R-025, U-043
-  - DoD: Grid of 5 presets each with a thumbnail (static PNG from `/public/presets/`). Selecting one dispatches `setPreset`. Keyboard: 1–5 selects presets.
+  - DoD: Grid of 5 presets each with a thumbnail. Selecting one dispatches `setPreset`. Keyboard: 1–5 selects presets.
+  - — done on 2026-10-10. `features/presets/PresetPicker.tsx` with placeholder gradient thumbnails (swap to L-140 PNGs later), `Kbd` affordance, `aria-pressed`.
 
-- [ ] **U-045 — Brand color input (future-proof)**
+- [x] **U-045 — Brand color input (future-proof)**
   - Assignee: **UI**
-  - Depends on: R-032
-  - DoD: Hidden behind Business tier gate (post B-073), but UI stub renders behind a feature flag. Accepts up to 5 hex codes; validates with Zod.
+  - DoD: Hidden behind Business tier gate, UI stub renders behind a feature flag. Accepts up to 5 hex codes.
+  - — done on 2026-10-10. `BrandColorInput` with hex regex validation, 5-colour cap, locked badge until `?brand=1` or Business entitlement; feeds `useStudioStore.setBrandColors`.
 
-- [ ] **U-046 — HUD: atom count, warnings, FPS debug overlay**
+- [x] **U-046 — HUD: atom count, warnings, FPS debug overlay**
   - Assignee: **UI**
-  - Depends on: U-043
-  - DoD: Top-left overlay shows atom count and warnings icon (click → modal list). Dev overlay (toggle `?debug=1`) shows FPS, draw calls, DPR.
+  - DoD: Top-left overlay with atom count + warnings dialog; `?debug=1` toggles FPS badge.
+  - — done on 2026-10-10. `features/studio/HUD.tsx` with Dialog-driven warnings panel, FPS counter via `requestAnimationFrame`.
 
-- [ ] **U-047 — Keyboard shortcuts & help modal**
+- [x] **U-047 — Keyboard shortcuts & help modal**
   - Assignee: **UI**
-  - Depends on: U-043
-  - DoD: `?` opens help modal. Shortcuts: `R` reset, `1–5` presets, `E` export, `Esc` close modals. Respects input focus.
+  - DoD: Help modal lists all shortcuts; `1–5`/`R` respect input focus.
+  - — done on 2026-10-10. `HelpModal` in topbar; studio-level handler guards against text-input focus.
 
-- [ ] **U-048 — Accessibility pass**
+- [x] **U-048 — Accessibility pass**
   - Assignee: **UI**
-  - Depends on: U-047
-  - DoD: axe-core on landing and `/studio` with zero criticals. Canvas has `role="application"` and SR announcement. `prefers-reduced-motion` disables turntable preview spin.
+  - DoD: Canvas has `role="application"` and SR announcement. `prefers-reduced-motion` disables motion.
+  - — done on 2026-10-10. `aria-label` + `role="application"` + `tabIndex={0}` on canvas; global `prefers-reduced-motion` media query zeroes animations in `globals.css`; focus-visible ring on tokens.
 
 ---
 

@@ -35,6 +35,9 @@ export function Scene() {
       }}
       dpr={[1, 2]}
       style={{ width: '100%', height: '100%' }}
+      aria-label="3D molecular viewer. Use mouse or arrow keys to rotate; press R to reset."
+      role="application"
+      tabIndex={0}
       // Avoid the automatic ACES tone-mapping on the renderer — the composer owns it.
       onCreated={({ gl }) => {
         gl.toneMapping = NoToneMapping;
