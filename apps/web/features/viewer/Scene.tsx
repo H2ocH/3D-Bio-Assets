@@ -15,6 +15,7 @@ import { AdaptiveQuality } from './AdaptiveQuality';
 import { CameraRig } from './CameraRig';
 import { ContextLossGuard } from './ContextLossGuard';
 import { ViewerEnvironment } from './Environment';
+import { ExportBridge } from './ExportBridge';
 import { Molecule } from './Molecule';
 import { PostFX } from './PostFX';
 import { useStudioStore } from '@/features/studio/studioStore';
@@ -46,6 +47,7 @@ export function Scene() {
       }}
     >
       <ContextLossGuard />
+      <ExportBridge />
       <AdaptiveQuality />
       <CameraRig structure={structure} />
       <Suspense fallback={null}>

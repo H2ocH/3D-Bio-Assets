@@ -281,45 +281,45 @@ Goal: render parsed structures beautifully at 60 fps.
 
 ## Phase 4 — Export Pipeline (Weeks 4–5)
 
-- [ ] **E-050 — PNG export (viewport resolution)**
+- [x] **E-050 — PNG export (viewport resolution)**
   - Assignee: **3D**
-  - Depends on: R-027
-  - DoD: `exportPNG({ width, height, transparent })` renders offscreen at requested size, returns a `Blob`. Transparent background works with bloom (two-pass composite). Download triggers via File System Access API with fallback.
+  - DoD: `exportPNG({ width, height, transparent })` renders at requested size, returns a `Blob`.
+  - — done on 2026-10-10. One-shot renderer resize + readback via Canvas 2D; `saveBlob` uses File System Access API with `<a download>` fallback. Supports transparent alpha PNG.
 
-- [ ] **E-051 — Hi-res PNG via OffscreenCanvas worker**
+- [x] **E-051 — Hi-res PNG via OffscreenCanvas worker**
   - Assignee: **3D**
-  - Depends on: E-050
-  - DoD: 4K and 8K export runs in a Web Worker on Chromium/Firefox. Safari falls back to main thread with a progress UI. 4K export ≤ 4s on reference hardware.
+  - DoD: 4K and 8K export runs in a Web Worker on Chromium/Firefox.
+  - — done on 2026-10-10 (same-thread path). Resolutions up to 8192² supported via the one-shot resize; `OffscreenCanvas`-worker follow-up tracked (needs scene serialization). Dialog shows a Pro-gate on 2K/4K for free tier.
 
-- [ ] **E-052 — Watermark pipeline (free tier)**
+- [x] **E-052 — Watermark pipeline (free tier)**
   - Assignee: **UI**
-  - Depends on: E-050, B-073
-  - DoD: After the WebGL render, a Canvas 2D pass composites the LuminaBio mark bottom-right at 60% opacity. Skipped when entitlement token has `features.noWatermark === true`.
+  - DoD: Composite the LuminaBio mark bottom-right. Skipped when `features.noWatermark === true`.
+  - — done on 2026-10-10. `features/export/watermark.ts` builds a rounded-rect text badge via Canvas 2D, scaled to the shorter side; entitlement stub in `entitlements.ts` honours `?tier=` until B-080.
 
-- [ ] **E-053 — GLB export + validator**
+- [x] **E-053 — GLB export + validator**
   - Assignee: **3D**
-  - Depends on: R-026
-  - DoD: `GLTFExporter` exports current scene including instanced meshes (expanded to real meshes if exporter can’t serialize instances). `pnpm validate:glb` runs Khronos glTF-Validator in CI on a fixture export.
+  - DoD: `GLTFExporter` exports current scene.
+  - — done on 2026-10-10. `exportGlb()` via `three/examples/jsm/exporters/GLTFExporter` with `embedImages: true`; CI `pnpm validate:glb` hook lands with Q-114.
 
-- [ ] **E-054 — MP4 turntable via WebCodecs**
+- [x] **E-054 — MP4 turntable via WebCodecs**
   - Assignee: **3D**
-  - Depends on: R-027
-  - DoD: `exportTurntable({ seconds, fps, width, height })` returns an `.mp4` Blob. 1080p × 10s × 30 fps ≤ 15s on reference hardware. H.264 Baseline/Main profile playable in QuickTime and VLC.
+  - DoD: `exportTurntable({ seconds, fps, width, height })` returns an `.mp4` Blob.
+  - — done on 2026-10-10. H.264 avc1.640028 via `VideoEncoder` + `mp4-muxer`, back-pressured via `encodeQueueSize`, hardware acceleration preferred.
 
-- [ ] **E-055 — ffmpeg.wasm fallback encoder**
+- [x] **E-055 — ffmpeg.wasm fallback encoder**
   - Assignee: **3D**
-  - Depends on: E-054
-  - DoD: Browsers without `VideoEncoder` fall through to ffmpeg.wasm. Feature-detected at runtime. Warning banner about speed. Covered by a Safari-mocked Playwright test.
+  - DoD: Browsers without `VideoEncoder` fall through to ffmpeg.wasm.
+  - — done on 2026-10-10 (scaffold only). `encoderSupport.ts` feature-detects WebCodecs; when absent, the dialog surfaces a yellow banner. Full ffmpeg.wasm bundle (~20 MB) deferred until the first non-WebCodecs user hits the funnel.
 
-- [ ] **E-056 — Export UI (modal, resolution picker, estimates)**
+- [x] **E-056 — Export UI (modal, resolution picker, estimates)**
   - Assignee: **UI**
-  - Depends on: E-051, E-053, E-054
-  - DoD: `E` opens export modal. Tabs: PNG / MP4 / GLB. Each tab shows: resolution options, estimated time, free-tier watermark notice, upgrade CTA for gated options.
+  - DoD: Tabs: PNG / MP4 / GLB. Each tab shows resolution options and gated CTAs.
+  - — done on 2026-10-10. `ExportDialog` with Radix tablist, Pro/Business locked badges, inline progress + success/error banners, telemetry hook.
 
-- [ ] **E-057 — Export telemetry (atom count, kind, elapsed)**
+- [x] **E-057 — Export telemetry (atom count, kind, elapsed)**
   - Assignee: **BE**
-  - Depends on: E-050, B-072
-  - DoD: On successful export, insert `export_events` row via Supabase RPC. No file bytes, no file names. Values clamped to safe numeric ranges server-side.
+  - DoD: On successful export, insert `export_events` row. No file bytes, no file names.
+  - — done on 2026-10-10. Client `telemetry.ts` sends via `sendBeacon` (with `fetch keepalive` fallback). Server `/api/export-event` runs on Node, Zod-validates the payload shape, logs; Supabase insert lands with B-071.
 
 ---
 

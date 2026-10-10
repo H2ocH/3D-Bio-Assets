@@ -7,9 +7,10 @@
  */
 
 import Link from 'next/link';
-import { Download, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { ExportDialog } from '@/features/export/ExportDialog';
 import { useParser } from '@/features/parser/useParser';
 import { Dropzone } from '@/features/dropzone/Dropzone';
 import { Scene } from '@/features/viewer/Scene';
@@ -78,10 +79,7 @@ export function StudioClient() {
         </div>
         <div className="flex items-center gap-2">
           <HelpModal />
-          <Button size="sm" disabled={!structure} aria-disabled={!structure}>
-            <Download className="size-4" />
-            Export
-          </Button>
+          <ExportDialog disabled={!structure} />
         </div>
       </header>
 
