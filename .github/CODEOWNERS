@@ -1,0 +1,9 @@
+# Default owner (project lead) until the team roster is on GitHub.
+*                              @walid
+
+# When team members join, map paths to their roles. Examples:
+# /packages/pdb-parser/        @walid @data-eng
+# /apps/web/features/viewer/   @walid @graphics-eng
+# /apps/web/app/api/           @walid @backend-eng
+# /infra/supabase/             @walid @backend-eng
+# /.github/workflows/          @walid @devops-eng

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.{bat,cmd} text eol=crlf
+*.pdb binary
+*.cif binary
+*.glb binary
+*.hdr binary
+*.ktx2 binary
+*.png binary
+*.jpg binary
+*.mp4 binary

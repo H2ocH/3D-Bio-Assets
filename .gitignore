@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+.next/
+dist/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# env
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# editors / os
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# caches
+.turbo/
+.cache/
+.eslintcache
+.vitest-cache/
+
+# test artefacts
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# vercel
+.vercel
+
+# supabase local
+/supabase/.branches
+/supabase/.temp

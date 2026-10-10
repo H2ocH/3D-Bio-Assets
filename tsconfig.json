@@ -1,0 +1,9 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/web" },
+    { "path": "./packages/pdb-parser" },
+    { "path": "./packages/scene-schema" },
+    { "path": "./packages/ui" }
+  ]
+}

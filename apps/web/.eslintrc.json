@@ -1,0 +1,16 @@
+{
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@/env"],
+            "message": "Import @/env/server from server-only modules; import @/env/client from client modules."
+          }
+        ]
+      }
+    ]
+  }
+}
