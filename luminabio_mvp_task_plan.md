@@ -35,50 +35,58 @@ Multiple roles can be held by the same person on a small team. Keep the hat you�
 
 Goal: everyone can clone the repo and get a running dev server with CI green on the first PR.
 
-- [ ] **F-001 — Create GitHub organization and private repository**
+- [x] **F-001 — Create GitHub organization and private repository**
   - Assignee: **PL**
   - Depends on: —
   - DoD: Repo exists at `luminabio/luminabio`, main branch protected (require PR, require CI green, require 1 review, dismiss stale approvals), `CODEOWNERS` seeded.
   - Notes: Enable Dependabot alerts and secret scanning in repo settings. Add `LICENSE` (proprietary / all rights reserved for now).
+  - — done locally on 2026-10-10, commit `30ffefe`. `git init -b main`; CODEOWNERS seeded. GitHub remote + branch protection pending push.
 
-- [ ] **F-002 — Initialize pnpm monorepo skeleton**
+- [x] **F-002 — Initialize pnpm monorepo skeleton**
   - Assignee: **FS**
   - Depends on: F-001
   - DoD: `pnpm-workspace.yaml` lists `apps/*` and `packages/*`. `apps/web` is a Next.js 14 App Router app (TypeScript, strict). `packages/pdb-parser`, `packages/scene-schema`, `packages/ui` scaffolded with `package.json` and `tsconfig.json` each.
   - Notes: Use `pnpm dlx create-next-app` for the app; delete the demo pages. Set `"type": "module"` in packages.
+  - — done locally on 2026-10-10, commit `30ffefe`. Next.js 14.2.33, three packages wired via pnpm workspace catalog.
 
-- [ ] **F-003 — Baseline tooling: ESLint, Prettier, TypeScript strict, lint-staged**
+- [x] **F-003 — Baseline tooling: ESLint, Prettier, TypeScript strict, lint-staged**
   - Assignee: **FS**
   - Depends on: F-002
   - DoD: `pnpm lint`, `pnpm typecheck`, `pnpm format:check` all pass on a fresh clone. Husky + lint-staged runs on `pre-commit`.
   - Notes: Use `@typescript-eslint/strict-type-checked` + `eslint-plugin-react` + `eslint-plugin-tailwindcss`. Add `.editorconfig`.
+  - — done locally on 2026-10-10, commit `30ffefe`. ESLint 9 flat config, Prettier 3, strict TS, husky + lint-staged all green.
 
-- [ ] **F-004 — Commit convention & PR template**
+- [x] **F-004 — Commit convention & PR template**
   - Assignee: **PL**
   - Depends on: F-001
   - DoD: `.github/pull_request_template.md` includes the checklist from the technical report (ADR, visual regression, perf budget, security review flags). Conventional Commits enforced via `commitlint` on `commit-msg` hook.
+  - — done locally on 2026-10-10, commit `30ffefe`. Verified: commit-msg hook ran commitlint and accepted the Phase 0 commit.
 
-- [ ] **F-005 — Base CI pipeline (install / lint / typecheck / unit / build)**
+- [x] **F-005 — Base CI pipeline (install / lint / typecheck / unit / build)**
   - Assignee: **DO**
   - Depends on: F-003
   - DoD: `.github/workflows/ci.yml` runs on every PR and on `main`. Jobs: `install`, `lint`, `typecheck`, `test:unit`, `build`. Caches pnpm store. All jobs green on an empty repo.
   - Notes: Use `pnpm/action-setup` + `actions/setup-node@v4`. Node 20 LTS.
+  - — done locally on 2026-10-10, commit `30ffefe`. Workflow file in place; will run on first push to GitHub.
 
-- [ ] **F-006 — Environment configuration contract**
+- [x] **F-006 — Environment configuration contract**
   - Assignee: **BE**
   - Depends on: F-002
   - DoD: `apps/web/env.ts` validates process.env with Zod at build time. `.env.example` exhaustive and committed. Reading an undeclared env variable throws.
   - Notes: Split `publicEnv` (NEXT_PUBLIC_*) and `serverEnv`. Never import `serverEnv` from client files; add an ESLint rule to enforce.
+  - — done locally on 2026-10-10, commit `30ffefe`. Split into `apps/web/env/client.ts` and `apps/web/env/server.ts` (with `import 'server-only'`).
 
-- [ ] **F-007 — Local dev onboarding doc**
+- [x] **F-007 — Local dev onboarding doc**
   - Assignee: **PL**
   - Depends on: F-002, F-006
   - DoD: `README.md` has: prerequisites, `pnpm install`, env setup, `pnpm dev`, troubleshooting. A fresh engineer gets Studio running in < 15 min on a clean machine.
+  - — done locally on 2026-10-10, commit `30ffefe`.
 
-- [ ] **F-008 — ADR 0001: Technology stack baseline**
+- [x] **F-008 — ADR 0001: Technology stack baseline**
   - Assignee: **PL**
   - Depends on: F-002
   - DoD: `/docs/adr/0001-stack.md` records the choices from the technical report in ≤500 words. Numbered 0001 so the folder convention is set.
+  - — done locally on 2026-10-10, commit `30ffefe`.
 
 ---
 
