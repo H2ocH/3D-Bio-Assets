@@ -1,8 +1,10 @@
+import dynamic from 'next/dynamic';
+
+// R3F ships ESM-first and uses browser-only APIs; load it client-side only.
+const StudioClient = dynamic(() => import('./StudioClient').then((m) => m.StudioClient), {
+  ssr: false,
+});
+
 export default function StudioPage() {
-  return (
-    <main className="studio-placeholder">
-      <h1>Studio</h1>
-      <p>The 3D canvas lands here in Phase 2 (task R-020).</p>
-    </main>
-  );
+  return <StudioClient />;
 }

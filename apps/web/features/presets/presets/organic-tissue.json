@@ -1,0 +1,26 @@
+{
+  "id": "organic-tissue",
+  "name": "Organic Tissue",
+  "material": {
+    "kind": "subsurface",
+    "baseColorMode": "element",
+    "roughness": 0.6,
+    "metalness": 0.0,
+    "clearcoat": 0.2,
+    "transmission": 0.1,
+    "thickness": 2.5,
+    "emissiveIntensity": 0.15,
+    "envMapIntensity": 1.0
+  },
+  "lighting": {
+    "hdri": "sunset",
+    "intensity": 1.0,
+    "rotation": 0.3
+  },
+  "post": {
+    "ssao": { "intensity": 0.8, "radius": 0.08 },
+    "dof": { "focusDistance": 0.025, "focalLength": 0.04, "bokehScale": 1.2 },
+    "vignette": { "offset": 0.5, "darkness": 0.4 }
+  },
+  "backdrop": "seamless"
+}

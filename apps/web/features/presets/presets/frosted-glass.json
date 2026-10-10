@@ -1,0 +1,26 @@
+{
+  "id": "frosted-glass",
+  "name": "Frosted Glass",
+  "material": {
+    "kind": "physical",
+    "baseColorMode": "element",
+    "roughness": 0.08,
+    "metalness": 0.0,
+    "clearcoat": 1.0,
+    "transmission": 0.92,
+    "thickness": 1.8,
+    "emissiveIntensity": 0.0,
+    "envMapIntensity": 1.1
+  },
+  "lighting": {
+    "hdri": "sunset",
+    "intensity": 1.0,
+    "rotation": 0.8
+  },
+  "post": {
+    "dof": { "focusDistance": 0.015, "focalLength": 0.05, "bokehScale": 1.6 },
+    "chromaticAberration": 0.001,
+    "vignette": { "offset": 0.5, "darkness": 0.25 }
+  },
+  "backdrop": "transparent"
+}
