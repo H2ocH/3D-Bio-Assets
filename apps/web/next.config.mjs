@@ -14,6 +14,17 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   transpilePackages: ['@luminabio/pdb-parser', '@luminabio/scene-schema', '@luminabio/ui'],
+  webpack: (config) => {
+    // Resolve ESM-style `.js` imports in TS source back to `.ts` files.
+    // Standard pattern when `moduleResolution: Bundler` is used in workspace packages.
+    config.resolve = config.resolve ?? {};
+    config.resolve.extensionAlias = {
+      ...(config.resolve.extensionAlias ?? {}),
+      '.js': ['.ts', '.tsx', '.js', '.jsx'],
+      '.mjs': ['.mts', '.mjs'],
+    };
+    return config;
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },

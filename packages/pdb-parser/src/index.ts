@@ -1,45 +1,15 @@
-export type Vec3 = readonly [number, number, number];
-
-export interface Atom {
-  serial: number;
-  element: string;
-  name: string;
-  altLoc: string;
-  resName: string;
-  chainId: string;
-  resSeq: number;
-  iCode: string;
-  x: number;
-  y: number;
-  z: number;
-  occupancy: number;
-  tempFactor: number;
-  isHetatm: boolean;
-}
-
-export interface ResidueIndex {
-  chainId: string;
-  resSeq: number;
-  iCode: string;
-  resName: string;
-  start: number;
-  end: number;
-}
-
-export interface Structure {
-  atoms: Atom[];
-  bonds: Uint32Array;
-  chains: Map<string, { start: number; end: number }>;
-  residues: ResidueIndex[];
-  bbox: { min: Vec3; max: Vec3 };
-  centroid: Vec3;
-  source: 'pdb' | 'cif';
-  warnings: string[];
-}
-
-export interface ParseOptions {
-  onProgress?: (bytesRead: number, total: number) => void;
-  bonds?: 'infer' | 'conect' | 'auto';
-}
-
-export const PARSER_VERSION = '0.0.0';
+export { parse, detectFormat, type ParseInput } from './parse.js';
+export { parsePdb } from './parsePdb.js';
+export { parseCif } from './parseCif.js';
+export { inferElement } from './inferElement.js';
+export { inferBonds, bondsFromConect } from './inferBonds.js';
+export {
+  toRenderBuffers,
+  type ColorMode,
+  type RenderBuffers,
+  type ToBuffersOptions,
+} from './buffers.js';
+export { ParserError, isParserError, type ParserErrorCode } from './errors.js';
+export { HARD_ATOM_LIMIT, SOFT_ATOM_LIMIT, PROGRESS_CHUNK_BYTES } from './limits.js';
+export type { Atom, ParseOptions, ResidueIndex, Structure, Vec3 } from './types.js';
+export { PARSER_VERSION } from './types.js';

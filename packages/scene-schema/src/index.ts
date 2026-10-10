@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+export * from './elements.js';
+
 export const ColorHex = z
   .string()
   .regex(/^#[0-9a-fA-F]{6}$/, 'expected 6-digit hex colour like #a1b2c3');

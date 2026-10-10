@@ -18,6 +18,7 @@
     "@luminabio/pdb-parser": "workspace:*",
     "@luminabio/scene-schema": "workspace:*",
     "@luminabio/ui": "workspace:*",
+    "comlink": "^4.4.1",
     "next": "14.2.33",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
