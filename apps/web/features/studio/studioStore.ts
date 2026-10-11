@@ -11,23 +11,36 @@ import type { ColorMode, RenderBuffers, Structure } from '@luminabio/pdb-parser'
 import { toRenderBuffers } from '@luminabio/pdb-parser';
 import { DEFAULT_PRESET_ID, PRESETS, PRESETS_BY_ID, getPreset } from '@/features/presets/presets';
 import type { Preset } from '@luminabio/scene-schema';
+import type { Representation } from '@/features/viewer/Molecule';
+import { createDemoStructure } from './demoStructure';
+import {
+  hasAnyCartoonableChain,
+  summarizeChains,
+  type ChainSummary,
+} from '@/features/viewer/molecularTypes';
 
 export type Quality = 'auto' | 'high' | 'ultra' | 'safe';
 
 export interface StudioState {
   structure: Structure | null;
   buffers: RenderBuffers | null;
+  /** True when `structure` is the built-in demo (not a user-dropped file). */
+  isDemo: boolean;
   presetId: string;
   preset: Preset;
   colorMode: ColorMode;
   brandColors: readonly string[];
   quality: Quality;
+  representation: Representation;
+  chainSummaries: readonly ChainSummary[];
 
   setStructure(s: Structure | null): void;
   setPresetId(id: string): void;
   setColorMode(mode: ColorMode): void;
   setBrandColors(colors: readonly string[]): void;
   setQuality(q: Quality): void;
+  setRepresentation(r: Representation): void;
+  resetToDemo(): void;
 
   rebuildBuffers(): void;
 }
@@ -41,18 +54,52 @@ const buildBuffers = (
   return toRenderBuffers(structure, { colorMode, brandColors });
 };
 
+// Pre-built once at module load; cheap (~400 atoms) and shared across remounts.
+const DEMO_STRUCTURE: Structure = createDemoStructure();
+const DEMO_BUFFERS: RenderBuffers = toRenderBuffers(DEMO_STRUCTURE, {
+  colorMode: 'element',
+  brandColors: [],
+});
+const DEMO_SUMMARIES: readonly ChainSummary[] = summarizeChains(DEMO_STRUCTURE);
+
 export const useStudioStore = create<StudioState>((set, get) => ({
-  structure: null,
-  buffers: null,
+  structure: DEMO_STRUCTURE,
+  buffers: DEMO_BUFFERS,
+  isDemo: true,
   presetId: DEFAULT_PRESET_ID,
   preset: getPreset(DEFAULT_PRESET_ID),
   colorMode: 'element',
   brandColors: [],
   quality: 'auto',
+  representation: 'ribbon',
+  chainSummaries: DEMO_SUMMARIES,
 
   setStructure(s) {
     const { colorMode, brandColors } = get();
-    set({ structure: s, buffers: buildBuffers(s, colorMode, brandColors) });
+    const summaries = s ? summarizeChains(s) : [];
+    // Ribbon reads for anything with a cartoonable backbone (protein CA or
+    // nucleic P); fall back to ball-stick for ligands / small molecules /
+    // mixed junk that has none.
+    const representation: Representation = hasAnyCartoonableChain(summaries)
+      ? 'ribbon'
+      : 'ball-stick';
+    set({
+      structure: s,
+      isDemo: false,
+      buffers: buildBuffers(s, colorMode, brandColors),
+      representation,
+      chainSummaries: summaries,
+    });
+  },
+
+  resetToDemo() {
+    const { colorMode, brandColors } = get();
+    set({
+      structure: DEMO_STRUCTURE,
+      isDemo: true,
+      buffers: buildBuffers(DEMO_STRUCTURE, colorMode, brandColors),
+      chainSummaries: DEMO_SUMMARIES,
+    });
   },
 
   setPresetId(id) {
@@ -83,6 +130,10 @@ export const useStudioStore = create<StudioState>((set, get) => ({
 
   setQuality(q) {
     set({ quality: q });
+  },
+
+  setRepresentation(r) {
+    set({ representation: r });
   },
 
   rebuildBuffers() {

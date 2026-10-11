@@ -1,7 +1,17 @@
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { Lock, Sparkles, Zap } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+
+// Hero viewer runs the real renderer; keep it client-only and dynamically
+// imported so the landing's initial HTML stays light and SSR doesn't try to
+// touch WebGL. The shimmer placeholder is reused as the loading state so the
+// hero area has mass before three.js hydrates.
+const HeroViewer = dynamic(() => import('@/features/studio/HeroViewer').then((m) => m.HeroViewer), {
+  ssr: false,
+  loading: () => <div className="shimmer absolute inset-0" aria-hidden />,
+});
 
 export default function LandingPage() {
   return (
@@ -67,17 +77,27 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Before / After placeholder */}
+      {/* Live hero: real renderer, same demo helix the Studio ships with. */}
       <section className="container pb-20">
-        <div className="border-border/60 bg-card/40 rounded-lg border border-dashed p-10 text-center">
-          <h2 className="text-xl font-semibold">Before / After</h2>
-          <p className="text-muted-foreground mt-2 text-sm">
-            Side-by-side renders of standard PDB entries ship with the first launch tweet.
-            Placeholder until the design team provides the hero stills (task L-140).
-          </p>
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="shimmer aspect-video rounded-md" aria-hidden />
-            <div className="shimmer aspect-video rounded-md" aria-hidden />
+        <div className="border-border/60 bg-card/40 relative overflow-hidden rounded-lg border">
+          <div className="relative aspect-[16/9] w-full">
+            <HeroViewer />
+            {/* Subtle vignette so the hero sits on top of the dark card without
+                a hard edge. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.65)_100%)]"
+            />
+            <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2">
+              <Badge variant="secondary" className="backdrop-blur">
+                live render · Deep Sea Glowing preset
+              </Badge>
+            </div>
+            <div className="pointer-events-none absolute bottom-4 right-4">
+              <Badge variant="outline" className="backdrop-blur">
+                350 atoms · α-helix demo
+              </Badge>
+            </div>
           </div>
         </div>
       </section>

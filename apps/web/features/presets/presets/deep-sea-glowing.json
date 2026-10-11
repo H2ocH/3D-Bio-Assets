@@ -9,16 +9,16 @@
     "clearcoat": 0.3,
     "transmission": 0.65,
     "thickness": 1.4,
-    "emissiveIntensity": 1.6,
-    "envMapIntensity": 1.2
+    "emissiveIntensity": 0.9,
+    "envMapIntensity": 1.4
   },
   "lighting": {
     "hdri": "night",
-    "intensity": 0.6,
+    "intensity": 0.75,
     "rotation": 0.4
   },
   "post": {
-    "bloom": { "intensity": 1.1, "threshold": 0.25, "smoothing": 0.4 },
+    "bloom": { "intensity": 0.6, "threshold": 0.4, "smoothing": 0.4 },
     "dof": { "focusDistance": 0.02, "focalLength": 0.05, "bokehScale": 2.2 },
     "vignette": { "offset": 0.4, "darkness": 0.55 }
   },

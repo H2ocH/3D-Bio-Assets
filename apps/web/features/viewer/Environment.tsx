@@ -29,28 +29,28 @@ const HDRI_MAP: Record<string, DreiPreset> = {
 
 export function ViewerEnvironment({ preset }: { preset: Preset }) {
   const hdri = HDRI_MAP[preset.lighting.hdri] ?? 'studio';
-  const background = preset.backdrop === 'transparent' ? false : true;
+  // Only use HDRI as background for the 'studio' backdrop; 'seamless' uses the
+  // scene.background colour set in Scene.tsx so the viewport looks intentional
+  // instead of being whatever the HDRI happens to show.
+  const useHdriBackground = preset.backdrop === 'studio';
+  const intensity = preset.lighting.intensity;
 
   return (
     <>
       <DreiEnvironment
         preset={hdri}
-        environmentIntensity={preset.lighting.intensity}
+        environmentIntensity={intensity}
         environmentRotation={[0, preset.lighting.rotation, 0]}
-        background={background === true ? 'only' : false}
-        backgroundBlurriness={0.6}
+        background={useHdriBackground ? 'only' : false}
+        backgroundBlurriness={0.8}
       />
-      {/* Belt-and-braces key / rim lights so impostors (no envmap) still read.  */}
-      <directionalLight
-        position={[6, 8, 4]}
-        intensity={0.6 * preset.lighting.intensity}
-        castShadow={false}
-      />
-      <directionalLight
-        position={[-6, 2, -4]}
-        intensity={0.25 * preset.lighting.intensity}
-        castShadow={false}
-      />
+      {/* Three-point rig. Kept strong so (a) impostors (no envmap) still read
+          and (b) the molecule is never pitch-black while the HDRI is still
+          streaming or if the CDN is blocked. */}
+      <ambientLight intensity={0.35 * intensity} />
+      <directionalLight position={[6, 8, 4]} intensity={1.1 * intensity} castShadow={false} />
+      <directionalLight position={[-6, 2, -4]} intensity={0.55 * intensity} castShadow={false} />
+      <directionalLight position={[0, -4, 6]} intensity={0.35 * intensity} castShadow={false} />
     </>
   );
 }

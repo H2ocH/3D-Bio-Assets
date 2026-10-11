@@ -28,7 +28,14 @@ interface BondsProps {
 
 const Y_AXIS = new Vector3(0, 1, 0);
 
-export function Bonds({ buffers, material, radius = 0.14 }: BondsProps) {
+// A fixed warm-neutral grey reads as a "metal rod" against any CPK palette and
+// keeps the eye tracking the structure instead of a dim colour average. Lifted
+// to linear-space RGB to match the vertex-colour pipeline the material expects.
+const BOND_COLOR_LINEAR = new Color().setStyle('#d8d8d8');
+
+// Thicker than before (0.14 → 0.22) so sticks remain visible when atoms are
+// drawn at 0.3 × VDW. Still a hair thinner than the smallest atom.
+export function Bonds({ buffers, material, radius = 0.22 }: BondsProps) {
   const meshRef = useRef<InstancedMesh | null>(null);
   const bondCount = buffers.bondA.length;
 
@@ -49,9 +56,6 @@ export function Bonds({ buffers, material, radius = 0.14 }: BondsProps) {
     const end = new Vector3();
     const dir = new Vector3();
     const q = new Quaternion();
-    const bondColor = new Color();
-    const colorA = new Color();
-    const colorB = new Color();
 
     for (let k = 0; k < bondCount; k++) {
       const ia = buffers.bondA[k]!;
@@ -74,24 +78,7 @@ export function Bonds({ buffers, material, radius = 0.14 }: BondsProps) {
       scale.set(radius, length, radius);
       m.compose(mid, q, scale);
       mesh.setMatrixAt(k, m);
-
-      // Average the two endpoint colours for a plausible per-bond colour.
-      colorA.setRGB(
-        buffers.colors[ia * 3] ?? 1,
-        buffers.colors[ia * 3 + 1] ?? 1,
-        buffers.colors[ia * 3 + 2] ?? 1,
-      );
-      colorB.setRGB(
-        buffers.colors[ib * 3] ?? 1,
-        buffers.colors[ib * 3 + 1] ?? 1,
-        buffers.colors[ib * 3 + 2] ?? 1,
-      );
-      bondColor.setRGB(
-        (colorA.r + colorB.r) * 0.5,
-        (colorA.g + colorB.g) * 0.5,
-        (colorA.b + colorB.b) * 0.5,
-      );
-      mesh.setColorAt(k, bondColor);
+      mesh.setColorAt(k, BOND_COLOR_LINEAR);
     }
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;

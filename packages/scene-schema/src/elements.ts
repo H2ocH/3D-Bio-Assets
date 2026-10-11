@@ -137,8 +137,11 @@ const ROWS: readonly Row[] = [
   ['Li', 3, '#cc80ff', 1.82, 1.28],
   ['Be', 4, '#c2ff00', 1.53, 0.96],
   ['B', 5, '#ffb5b5', 1.92, 0.84],
-  ['C', 6, '#909090', 1.7, 0.76],
-  ['N', 7, '#3050f8', 1.55, 0.71],
+  // Carbon brightened from Jmol's dark `#909090` so it reads on light and
+  // dark backdrops in a linear-space PBR pipeline. Nitrogen gets a slight
+  // lift too — pure Jmol blue was so saturated it looked black at the edges.
+  ['C', 6, '#b8b8b8', 1.7, 0.76],
+  ['N', 7, '#4a74ff', 1.55, 0.71],
   ['O', 8, '#ff0d0d', 1.52, 0.66],
   ['F', 9, '#90e050', 1.47, 0.57],
   ['Ne', 10, '#b3e3f5', 1.54, 0.58],

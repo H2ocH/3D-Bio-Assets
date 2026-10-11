@@ -31,7 +31,10 @@ function geometryDetailFor(count: number): number {
   return 0;
 }
 
-export function Atoms({ buffers, material, radiusScale = 0.4 }: AtomsProps) {
+// 0.3 of VDW gives a classic ball-and-stick ratio — spheres smaller than the
+// bond length so sticks remain visible between them. Earlier 0.4 hid the
+// sticks almost entirely inside the atoms.
+export function Atoms({ buffers, material, radiusScale = 0.3 }: AtomsProps) {
   const meshRef = useRef<InstancedMesh | null>(null);
   const count = buffers.radii.length;
 

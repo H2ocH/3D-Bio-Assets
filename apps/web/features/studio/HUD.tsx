@@ -22,6 +22,7 @@ import { selectAtomCount, useStudioStore } from './studioStore';
 export function HUD() {
   const atomCount = useStudioStore(selectAtomCount);
   const warnings = useStudioStore((s) => s.structure?.warnings ?? []);
+  const isDemo = useStudioStore((s) => s.isDemo);
 
   const [debug, setDebug] = useState(false);
   useEffect(() => {
@@ -37,6 +38,7 @@ export function HUD() {
   return (
     <div className="pointer-events-none absolute left-4 top-4 flex items-center gap-2">
       <Badge variant="secondary" className="pointer-events-auto">
+        {isDemo ? 'demo · ' : ''}
         {atomCount.toLocaleString()} atom{atomCount === 1 ? '' : 's'}
       </Badge>
       {warnings.length > 0 && <WarningsPopover warnings={warnings} />}

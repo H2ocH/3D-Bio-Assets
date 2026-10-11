@@ -25,17 +25,25 @@ import { useQuality } from './useQuality';
 
 interface PostFXProps {
   preset: Preset;
+  atomCount?: number;
+  useMsaa?: boolean;
 }
 
-export function PostFX({ preset }: PostFXProps) {
+// SSAO + DoF only start paying for themselves once the scene has enough mass
+// to produce occlusion/depth cues. Below this threshold they just burn frame
+// budget on a 2026-era laptop GPU without changing the picture.
+const HEAVY_FX_MIN_ATOMS = 5_000;
+
+export function PostFX({ preset, atomCount = 0, useMsaa = false }: PostFXProps) {
   const quality = useQuality();
   // Disable post-FX entirely in safe mode (R-031).
   if (quality === 'safe') return null;
 
   const p = preset.post;
+  const scenePaysForHeavyFx = atomCount >= HEAVY_FX_MIN_ATOMS;
   const nodes: React.ReactNode[] = [];
 
-  if (p.ssao) {
+  if (p.ssao && scenePaysForHeavyFx) {
     nodes.push(
       <SSAO
         key="ssao"
@@ -66,7 +74,7 @@ export function PostFX({ preset }: PostFXProps) {
     );
   }
 
-  if (p.dof) {
+  if (p.dof && scenePaysForHeavyFx) {
     nodes.push(
       <DepthOfField
         key="dof"
@@ -78,7 +86,11 @@ export function PostFX({ preset }: PostFXProps) {
   }
 
   nodes.push(<ToneMapping key="tone" mode={ToneMappingMode.ACES_FILMIC} />);
-  nodes.push(<SMAA key="smaa" preset={SMAAPreset.HIGH} />);
+  // Native MSAA (from the renderer) handles AA sharper and cheaper than SMAA
+  // when the scene is small enough to afford multisampling.
+  if (!useMsaa) {
+    nodes.push(<SMAA key="smaa" preset={SMAAPreset.HIGH} />);
+  }
 
   if (p.vignette) {
     nodes.push(
@@ -102,8 +114,13 @@ export function PostFX({ preset }: PostFXProps) {
     );
   }
 
+  const needsNormalPass = !!p.ssao && scenePaysForHeavyFx;
+  // When using native MSAA on the renderer we don't need the composer's own
+  // multisample buffer; otherwise fall back to a 4x composer sample count for
+  // large scenes to clean up impostor edges.
+  const composerMsaa = useMsaa ? 0 : 4;
   return (
-    <EffectComposer multisampling={0} enableNormalPass={!!p.ssao}>
+    <EffectComposer multisampling={composerMsaa} enableNormalPass={needsNormalPass}>
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       {nodes as any}
     </EffectComposer>
